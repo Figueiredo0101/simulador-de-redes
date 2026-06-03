@@ -1,0 +1,34 @@
+================================================================================
+  CLASSE: ColetorDeMetricas                 CATEGORIA: Observacao/Relatorio
+================================================================================
+
+  [US relacionadas: US05]
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  RESPONSABILIDADES                       ║  COLABORAÇÕES                       ║
+║                                          ║                                     ║
+║  [Conhecimento]                          ║  → Simulador                        ║
+║  1. Conhecer os contadores acumulados    ║  → No                               ║
+║     de pacotes (transmitidos,            ║  → Enlace                           ║
+║     descartados, entregues) por          ║                                     ║
+║     enlace e por nó.                     ║                                     ║
+║  2. Conhecer o histórico de ocupação     ║                                     ║
+║     de cada enlace ao longo dos          ║                                     ║
+║     passos de tempo simulados.           ║                                     ║
+║                                          ║                                     ║
+║  [Realização]                            ║                                     ║
+║  3. Registrar, a cada passo de tempo,    ║                                     ║
+║     os contadores reportados por cada    ║                                     ║
+║     Enlace e Nó.                         ║                                     ║
+║  4. Calcular, ao fim da simulação,       ║                                     ║
+║     a taxa de utilização média e o       ║                                     ║
+║     valor máximo de ocupação por         ║                                     ║
+║     enlace.                              ║                                     ║
+║  5. Exibir no terminal as métricas por   ║                                     ║
+║     enlace/nó e os totais globais da     ║                                     ║
+║     simulação sob comando do usuário     ║                                     ║
+║     ou ao encerrar.                      ║                                     ║
+║  6. Exportar os dados coletados em       ║                                     ║
+║     arquivo CSV (uma linha por           ║                                     ║
+║     enlace ou nó).                       ║                                     ║
+╚══════════════════════════════════════════╩═════════════════════════════════════╝

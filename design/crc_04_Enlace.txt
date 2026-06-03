@@ -1,0 +1,34 @@
+================================================================================
+  CLASSE: Enlace                            CATEGORIA: Entidade de Rede
+================================================================================
+
+  [US relacionadas: US01, US03, US04, US05]
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  RESPONSABILIDADES                       ║  COLABORAÇÕES                       ║
+║                                          ║                                     ║
+║  [Conhecimento]                          ║  → No                               ║
+║  1. Conhecer os dois nós extremos do     ║  → ColetorDeMetricas                ║
+║     enlace e a direção (bidirecional     ║                                     ║
+║     ou unidirecional).                   ║                                     ║
+║  2. Conhecer largura de banda máxima     ║                                     ║
+║     e latência base.                     ║                                     ║
+║  3. Conhecer a taxa de ocupação atual    ║                                     ║
+║     (pacotes transmitidos / capacidade). ║                                     ║
+║  4. Conhecer seu estado atual            ║                                     ║
+║     (ativo ou falho).                    ║                                     ║
+║                                          ║                                     ║
+║  [Realização]                            ║                                     ║
+║  5. Transmitir pacotes respeitando a     ║                                     ║
+║     capacidade e introduzindo o atraso   ║                                     ║
+║     de propagação configurado.           ║                                     ║
+║  6. Descartar pacotes quando o enlace    ║                                     ║
+║     está no estado falho, registrando    ║                                     ║
+║     o descarte no terminal.              ║                                     ║
+║  7. Permitir que seu estado seja         ║                                     ║
+║     alterado para falho ou ativo pelo    ║                                     ║
+║     EscalonadorDeEventos.                ║                                     ║
+║  8. Reportar contadores de uso ao        ║                                     ║
+║     ColetorDeMetricas ao fim de          ║                                     ║
+║     cada passo de tempo.                 ║                                     ║
+╚══════════════════════════════════════════╩═════════════════════════════════════╝

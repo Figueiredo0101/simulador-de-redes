@@ -1,0 +1,31 @@
+================================================================================
+  CLASSE: EscalonadorDeEventos              CATEGORIA: Controle
+================================================================================
+
+  [US relacionadas: US02, US04]
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║  RESPONSABILIDADES                       ║  COLABORAÇÕES                       ║
+║                                          ║                                     ║
+║  [Conhecimento]                          ║  → Simulador                        ║
+║  1. Conhecer a fila de eventos           ║  → Enlace                           ║
+║     ordenada por instante de             ║  → ColetorDeMetricas                ║
+║     ocorrência.                          ║                                     ║
+║  2. Conhecer o instante de tempo         ║                                     ║
+║     global atual da simulação.           ║                                     ║
+║                                          ║                                     ║
+║  [Realização]                            ║                                     ║
+║  3. Inserir novos eventos na fila com    ║                                     ║
+║     o instante de disparo correto.       ║                                     ║
+║  4. Cancelar eventos pendentes quando    ║                                     ║
+║     necessário (ex.: falha cancelada     ║                                     ║
+║     antes do disparo).                   ║                                     ║
+║  5. Processar e despachar o próximo      ║                                     ║
+║     evento da fila para o componente     ║                                     ║
+║     responsável (Enlace, Coletor, etc.). ║                                     ║
+║  6. Avançar o relógio global para o      ║                                     ║
+║     instante do próximo evento.          ║                                     ║
+║  7. Agendar a recuperação automática     ║                                     ║
+║     de um enlace falho após N passos     ║                                     ║
+║     de tempo configurados.               ║                                     ║
+╚══════════════════════════════════════════╩═════════════════════════════════════╝
