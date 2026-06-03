@@ -1,6 +1,6 @@
 # 📚 Guia Completo: Simulador de Redes de Computadores
 
-> **Desenvolvido para:** Estudantes de Engenharia da Computação  
+> **Desenvolvido para:** Estudantes de Engenharia de Sistemas  
 > **Nível:** Intermediário em C++ (pré-requisito: compreender classes, ponteiros e herança)  
 > **Objetivo:** Entender um simulador de redes real, desenvolvido com OOP em C++
 
