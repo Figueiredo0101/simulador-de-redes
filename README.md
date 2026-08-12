@@ -1,13 +1,5 @@
 > Simulador discreto de redes de computadores, executado no terminal, desenvolvido em C++.
 
-## Integrantes
-
-- Mateus Poelman Pinheiro
-- Gabriel Figueiredo
-- Lucas Alves
-- Saul Gonzalez
-- Fernanda Costa Berger
-
 ---
 
 ## O que é este projeto?
