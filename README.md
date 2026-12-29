@@ -227,8 +227,7 @@ simulador-de-redes/
 │   ├── No.cpp
 │   ├── ProtocoloDeRoteamento.cpp
 │   ├── Simulador.cpp
-│   ├── TopologiaDeRede.cpp
-│   └── testes.cpp
+│   └── TopologiaDeRede.cpp
 ├── tests/
 │   ├── doctest.h
 │   └── testes.cpp
