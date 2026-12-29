@@ -20,9 +20,9 @@ O objetivo principal é acadêmico: aplicar os conceitos de orientação a objet
 - make
 - gcovr (para relatório de cobertura):
 
-`ash
+```bash
 pip install gcovr
-`
+```
 
 > O arquivo tests/doctest.h já está incluído no repositório — não é preciso instalar nada além do acima.
 
@@ -30,13 +30,13 @@ pip install gcovr
 
 ## Como compilar e executar
 
-`ash
+```bash
 # Compilar o simulador
 make
 
 # Executar
 ./simulador
-`
+```
 
 ---
 
@@ -46,9 +46,9 @@ O projeto usa o framework doctest para testes de unidade e gcovr para medir a co
 
 ### Executar os testes
 
-`ash
+```bash
 make test
-`
+```
 
 O comando acima:
 1. Compila o runner de testes com flags de cobertura (--coverage).
@@ -57,13 +57,13 @@ O comando acima:
 
 ### Resultado esperado
 
-`	ext
+```text
 [doctest] test cases: 54 | 54 passed | 0 failed | 0 skipped
 [doctest] assertions: 91 | 91 passed | 0 failed |
 
 lines:     58.3% (434 out of 744)
 functions: 82.1% (69 out of 84)
-`
+```
 
 ### Classes testadas
 
@@ -80,9 +80,9 @@ functions: 82.1% (69 out of 84)
 
 ## Limpar arquivos gerados
 
-`ash
+```bash
 make clean
-`
+```
 
 Remove o binário do simulador, o runner de testes, os arquivos .gcda/.gcno e a pasta coverage/.
 
@@ -92,11 +92,11 @@ Remove o binário do simulador, o runner de testes, os arquivos .gcda/.gcno e a 
 
 ### 1. Montar a topologia
 
-`	ext
+```text
 H1 ---[E1, 5ms]--- R1 ---[E2, 10ms]--- R2 ---[E3, 5ms]--- H2
-`
+```
 
-`	ext
+```text
 > add_no host H1
 [OK] No H1 (host) adicionado.
 
@@ -117,19 +117,19 @@ H1 ---[E1, 5ms]--- R1 ---[E2, 10ms]--- R2 ---[E3, 5ms]--- H2
 
 > add_enlace E3 R2 H2 latencia=5
 [OK] Enlace E3 adicionado: R2 <-> H2
-`
+```
 
 ### 2. Iniciar a simulação
 
-`	ext
+```text
 > iniciar
 [t=0] Topologia validada: 4 nos, 3 enlaces.
 [t=0] Simulacao iniciada.
-`
+```
 
 ### 3. Injetar um pacote e avançar passo a passo
 
-`	ext
+```text
 > injetar H1 H2
 [t=0] Pacote injetado: H1 -> H2
 [t=0] Caminho calculado: H1 -> R1 -> R2 -> H2
@@ -143,11 +143,11 @@ H1 ---[E1, 5ms]--- R1 ---[E2, 10ms]--- R2 ---[E3, 5ms]--- H2
 > proximo
 [t=3] R2 -> H2 (E3, latencia=5ms) OK
 [t=3] Pacote entregue em H2.
-`
+```
 
 ### 4. Simular uma falha de enlace
 
-`	ext
+```text
 > injetar H1 H2
 [t=3] Pacote injetado: H1 -> H2
 [t=3] Caminho calculado: H1 -> R1 -> R2 -> H2
@@ -159,11 +159,11 @@ H1 ---[E1, 5ms]--- R1 ---[E2, 10ms]--- R2 ---[E3, 5ms]--- H2
 
 > recuperar E2
 [t=3] Enlace E2 restaurado.
-`
+```
 
 ### 5. Ver métricas e encerrar
 
-`	ext
+```text
 > metricas
 
 === Metricas por Enlace ===
@@ -181,7 +181,7 @@ Pacotes perdidos:   1
 
 > encerrar
 [t=3] Simulacao encerrada.
-`
+```
 
 ---
 
@@ -207,8 +207,8 @@ Pacotes perdidos:   1
 
 ## Estrutura do projeto
 
-`	ext
-simulador-rede/
+```text
+simulador-de-redes/
 ├── include/
 │   ├── ColetorDeMetricas.hpp
 │   ├── Enlace.hpp
@@ -217,7 +217,8 @@ simulador-rede/
 │   ├── No.hpp
 │   ├── ProtocoloDeRoteamento.hpp
 │   ├── Simulador.hpp
-│   └── TopologiaDeRede.hpp
+│   ├── TopologiaDeRede.hpp
+│   └── Validacao.hpp
 ├── src/
 │   ├── ColetorDeMetricas.cpp
 │   ├── Enlace.cpp
@@ -243,9 +244,8 @@ simulador-rede/
 ├── Doxyfile
 ├── Makefile
 ├── README.md
-├── build/
-└── tests/
-`
+└── build/
+```
 
 ---
 
@@ -379,6 +379,6 @@ O projeto permanece valioso como estudo de grafos, filas de eventos, arquitetura
 
 Com o Doxygen instalado:
 
-`ash
+```bash
 doxygen Doxyfile
-`
+```
