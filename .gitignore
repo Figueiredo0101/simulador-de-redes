@@ -1,0 +1,13 @@
+# Binarios
+simulador
+build/*
+!build/.gitkeep
+*.o
+
+# Cobertura de testes
+*.gcda
+*.gcno
+coverage/
+
+# Editor
+.vscode/
