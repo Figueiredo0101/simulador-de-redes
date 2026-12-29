@@ -58,11 +58,11 @@ O comando acima:
 ### Resultado esperado
 
 `	ext
-[doctest] test cases:  60 |  60 passed | 0 failed | 0 skipped
-[doctest] assertions: 112 | 112 passed | 0 failed |
+[doctest] test cases: 54 | 54 passed | 0 failed | 0 skipped
+[doctest] assertions: 91 | 91 passed | 0 failed |
 
-lines:     68.4% (398 out of 582)
-functions: 90.8%  (69 out of  76)
+lines:     58.3% (434 out of 744)
+functions: 82.1% (69 out of 84)
 `
 
 ### Classes testadas
@@ -70,12 +70,11 @@ functions: 90.8%  (69 out of  76)
 | Suite de testes | Arquivo testado | Casos |
 | --- | --- | --- |
 | No | src/No.cpp | 9 |
-| Enlace | src/Enlace.cpp | 6 |
 | ColetorDeMetricas | src/ColetorDeMetricas.cpp | 7 |
 | EscalonadorDeEventos | src/EscalonadorDeEventos.cpp | 7 |
-| TopologiaDeRede | src/TopologiaDeRede.cpp | 13 |
+| TopologiaDeRede | src/TopologiaDeRede.cpp | 14 |
 | RoteamentoDijkstra | src/ProtocoloDeRoteamento.cpp | 6 |
-| Simulador | src/Simulador.cpp | 12 |
+| Simulador | src/Simulador.cpp | 11 |
 
 ---
 

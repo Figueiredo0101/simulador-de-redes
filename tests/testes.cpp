@@ -123,11 +123,11 @@ TEST_SUITE("ColetorDeMetricas") {
         CHECK(c.getTotalPerdidos()  == 0);
     }
 
-    TEST_CASE("exportarCSV retorna false para caminho invalido") {
+    TEST_CASE("exportarCSV lanca ExcecaoArquivo para caminho invalido") {
         ColetorDeMetricas c;
         c.registrarEnlace("E1", 1, 0, 0.1);
-        bool ok = c.exportarCSV("/caminho/invalido/impossivel/arquivo.csv");
-        CHECK(ok == false);
+        CHECK_THROWS_AS(c.exportarCSV("/caminho/invalido/impossivel/arquivo.csv"),
+                        ExcecaoArquivo);
     }
 
     TEST_CASE("exportarCSV retorna true e gera arquivo") {
@@ -340,12 +340,11 @@ TEST_SUITE("RoteamentoDijkstra") {
         CHECK(caminho[2] == "H2");
     }
 
-    TEST_CASE("calcularCaminho origem igual ao destino") {
+    TEST_CASE("calcularCaminho retorna vazio quando origem igual ao destino") {
         TopologiaDeRede t = montarTopoSimples();
         RoteamentoDijkstra dijkstra;
         auto caminho = dijkstra.calcularCaminho(t, "H1", "H1");
-        CHECK(caminho.size() == 1);
-        CHECK(caminho[0] == "H1");
+        CHECK(caminho.empty());
     }
 
     TEST_CASE("calcularCaminho retorna vazio para no inexistente") {
