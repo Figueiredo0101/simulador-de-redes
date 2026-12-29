@@ -4,13 +4,107 @@
 
 ---
 
-## Visão geral
+## Sobre o projeto
 
-Redes de computadores são sistemas complexos cujo comportamento depende de diversos fatores: topologia, protocolos de roteamento e capacidade dos enlaces. Avaliar como uma rede responde a diferentes cenários — como falhas de enlaces ou congestionamento — normalmente exige infraestrutura física cara ou ferramentas de simulação sofisticadas.
+Como um pacote sai de um computador e chega a outro? Quem decide o caminho? E o que acontece quando um cabo no meio do caminho para de funcionar?
 
-Este projeto propõe um simulador simples e didático, que roda inteiramente no terminal. O usuário monta uma rede digitando comandos, injeta pacotes entre os nós e observa o encaminhamento hop a hop em tempo simulado. É possível derrubar enlaces durante a simulação e ver como o roteamento se adapta em tempo real.
+Este simulador responde a essas perguntas de forma visual e passo a passo. Você monta uma rede digitando comandos, envia pacotes entre os nós e acompanha cada salto em tempo simulado. Também pode derrubar um enlace no meio da simulação e ver o roteamento escolher outro caminho.
 
-O objetivo principal é acadêmico: aplicar os conceitos de orientação a objetos (herança, polimorfismo, encapsulamento) em um problema concreto, usando apenas a STL do C++, sem dependências externas.
+**Objetivo:** demonstrar mais a fundo como as redes de computadores funcionam, aplicando os conceitos de C++ e orientação a objetos vistos em sala de aula num problema concreto. O projeto foi desenvolvido em grupo na disciplina Programação e Desenvolvimento de Software II (UFMG) e usa apenas a biblioteca padrão do C++, sem dependências externas.
+
+**Destaques:**
+
+- Roteamento pelo menor caminho com o algoritmo de **Dijkstra**, usando a latência dos enlaces como custo
+- Simulação de **falha e recuperação de enlaces**, com a rota recalculada no envio seguinte
+- **Simulação por eventos discretos**, com uma fila de prioridade ordenada pelo tempo
+- **Métricas** por nó e por enlace, com exportação em CSV
+- **54 testes de unidade** com doctest e relatório de cobertura com gcovr
+
+---
+
+## Arquitetura
+
+O `Simulador` é o ponto central: ele recebe os comandos do terminal e coordena as demais classes.
+
+```mermaid
+classDiagram
+    direction LR
+    class Simulador {
+      estado
+      processarComando()
+    }
+    class TopologiaDeRede {
+      nos
+      enlaces
+      validarConectividade()
+    }
+    class No {
+      <<abstrata>>
+      receberPacote()
+    }
+    class Enlace {
+      latencia
+      banda
+      ativo
+    }
+    class ProtocoloDeRoteamento {
+      <<interface>>
+      calcularCaminho()
+    }
+    class EscalonadorDeEventos {
+      fila de prioridade
+      agendarEvento()
+    }
+    class ColetorDeMetricas {
+      registrar()
+      exportarCSV()
+    }
+    Simulador --> TopologiaDeRede
+    Simulador --> ProtocoloDeRoteamento
+    Simulador --> EscalonadorDeEventos
+    Simulador --> ColetorDeMetricas
+    TopologiaDeRede *-- No
+    TopologiaDeRede *-- Enlace
+    No <|-- Host
+    No <|-- Roteador
+    No <|-- Switch
+    ProtocoloDeRoteamento <|-- RoteamentoDijkstra
+```
+
+| Classe | Responsabilidade |
+| --- | --- |
+| `Simulador` | Interpreta os comandos, controla o estado (parado, em execução, pausado, encerrado) e o tempo global |
+| `TopologiaDeRede` | Guarda os nós e enlaces e valida se a rede está conectada antes de iniciar |
+| `No` (`Host`, `Roteador`, `Switch`) | Representa cada equipamento; o comportamento muda conforme o tipo |
+| `Enlace` | Liga dois nós, com latência, banda e estado (ativo ou com falha) |
+| `ProtocoloDeRoteamento` / `RoteamentoDijkstra` | Calcula o caminho entre origem e destino, ignorando enlaces com falha |
+| `EscalonadorDeEventos` | Executa os eventos na ordem do tempo simulado |
+| `ColetorDeMetricas` | Conta pacotes transmitidos, entregues e descartados e exporta em CSV |
+
+---
+
+## Decisões de engenharia
+
+**Herança e polimorfismo nos nós.** `Host`, `Roteador` e `Switch` herdam da classe abstrata `No` e sobrescrevem `receberPacote()`. O simulador trata todos os nós da mesma forma, e cada tipo decide o que fazer com o pacote.
+
+**Protocolo de roteamento como interface.** O `Simulador` depende da interface `ProtocoloDeRoteamento`, e não do Dijkstra diretamente. Para testar outro algoritmo, basta criar uma nova classe que implemente `calcularCaminho()`, sem mexer no resto do código.
+
+**Dono único da memória.** A topologia guarda nós e enlaces em `std::unique_ptr`, o que deixa claro quem é responsável por liberar cada objeto e evita vazamentos sem `delete` manual.
+
+**Eventos em fila de prioridade.** Cada evento tem um instante e uma ação (`std::function`). A `std::priority_queue` garante que eles rodem sempre na ordem do tempo, mesmo que tenham sido agendados fora de ordem.
+
+**Erros com uma hierarquia de exceções.** `ExcecaoRede`, `ExcecaoEntrada`, `ExcecaoArquivo`, `ExcecaoEstado` e `ExcecaoMemoria` herdam de `ExcecaoSimulador`. Um comando inválido gera uma mensagem clara no terminal, e a simulação continua rodando.
+
+---
+
+## O que aprendi
+
+- **Redes por dentro:** montar a topologia, calcular rotas e simular falhas me fez entender, na prática, como um pacote encontra o caminho até o destino e por que a rede continua funcionando quando um enlace cai.
+- **Orientação a objetos com propósito:** herança, polimorfismo e interfaces deixaram de ser teoria quando precisei trocar o comportamento de cada tipo de nó e isolar o algoritmo de roteamento.
+- **Grafos e algoritmos:** implementar o Dijkstra sobre a topologia, considerando só os enlaces ativos.
+- **Gerenciamento de memória em C++ moderno:** `unique_ptr` e posse clara dos objetos.
+- **Projeto antes do código:** as user stories e os cartões CRC da pasta `design/` definiram as responsabilidades de cada classe antes da implementação.
+- **Testes automatizados:** escrever testes de unidade e medir a cobertura para garantir que cada classe faz o que promete.
 
 ---
 
@@ -248,13 +342,11 @@ simulador-de-redes/
 
 ---
 
-## Escopo funcional e requisitos do produto
+## Escopo atual
 
-### Estado real do projeto
+O simulador é didático: foi feito para estudar redes e C++, não para emular protocolos reais.
 
-A implementação atual está funcional e compilável com a estrutura de classes e comandos existentes no repositório. O documento deve refletir o estado real do código, e não uma visão idealizada do produto.
-
-#### Implementado
+### Implementado
 
 - Criação de nós do tipo host, roteador e switch
 - Criação de enlaces com identificador, nós, banda e latência
@@ -268,109 +360,20 @@ A implementação atual está funcional e compilável com a estrutura de classes
 - Exportação de métricas em CSV
 - CLI em terminal para interação do usuário
 
-#### Parcialmente implementado ou limitado
+### Parcialmente implementado ou limitado
 
 - Persistência em JSON: salvarJSON() funciona; carregarJSON() foi deixado como stub e não realiza leitura real do arquivo
 - Log em arquivo de eventos: não há gravação persistente de histórico em disco na versão atual
 - Recalculo automático de rotas após falha: a troca de estado do enlace é registrada, mas a rota é recalculada no momento do próximo envio de pacote, não em um processo contínuo de atualização automática da tabela de todos os nós
 - Tabela de roteamento distribuída por nó: a classe ProtocoloDeRoteamento mantém a estrutura de tabelas, mas a atualização completa por todos os nós não é exposta como uma funcionalidade finalizada
 
-#### Não implementado no escopo atual
+### Não implementado no escopo atual
 
 - Gerenciamento de rede real com protocolos de camada de enlace, transporte ou aplicação
 - Suporte a múltiplos fluxos simultâneos com fila por pacote em tempo contínuo
 - Simulação de congestionamento avançado além dos contadores básicos
 - Carregamento completo de topologias em JSON
 - Registro automático de log em arquivo texto de execução
-
-### Objetivo do produto
-
-O produto é um simulador educativo de redes, focado em:
-
-1. montar uma topologia simples em terminal;
-2. simular transmissão de pacotes;
-3. validar conectividade e caminhos;
-4. testar falhas de enlace;
-5. coletar métricas e apresentar resultados.
-
-Ele foi desenvolvido como material de aprendizado em C++, não como um emulador completo de redes reais.
-
-### Requisitos funcionais
-
-#### RF01 — Configuração da topologia
-
-Como usuário, desejo definir a topologia da rede por comandos de texto.
-
-Critérios de aceitação:
-
-- Adicionar nós com tipos host, roteador e switch.
-- Garantir que cada identificador de nó seja único.
-- Conectar dois nós por meio de um enlace com id, noA, noB, latencia e banda.
-- Validar a conectividade da rede antes de iniciar a simulação.
-
-#### RF02 — Controle da simulação
-
-Comandos suportados pela implementação atual:
-
-- add_no <tipo> <id>
-- add_enlace <id> <noA> <noB> latencia=<ms>
-- iniciar
-- pausar
-- retomar
-- proximo
-- injetar <origem> <destino>
-- falha <idEnlace>
-- recuperar <idEnlace>
-- metricas
-- exportar <arquivo.csv>
-- encerrar
-- ajuda
-
-#### RF03 — Transmissão de pacotes e roteamento
-
-Critérios de aceitação:
-
-- Um pacote pode ser injetado a partir de um nó origem para um destino.
-- O algoritmo usa a latência dos enlaces como base de custo.
-- O roteamento usa Dijkstra para encontrar o caminho mais curto entre os nós.
-- Enlaces inativos são ignorados no cálculo da rota.
-
-#### RF04 — Falha e recuperação de enlace
-
-Critérios de aceitação:
-
-- Alterar o estado de um enlace para falho ou ativo por comando.
-- Exibir a mensagem de falha ou recuperação no terminal.
-- Ignorar enlaces falhos na rota calculada.
-
-#### RF05 — Métricas
-
-Critérios de aceitação:
-
-- Exibir totais por enlace e por nó.
-- Registrar pacotes transmitidos, descartados e entregues.
-- Exportar os dados em CSV.
-
----
-
-## Divergências identificadas e correções do PRD
-
-As principais divergências encontradas em relação ao código real foram:
-
-1. O PRD original descrevia um produto mais completo do que a implementação atual, especialmente em persistência e log de eventos.
-2. A funcionalidade de carregamento de JSON foi documentada como completa, mas o código atual implementa apenas escrita em JSON e retorno de falha para leitura.
-3. Há referências a eventos automáticos e tabela de roteamento global mais sofisticada do que a implementação efetiva do projeto.
-4. O documento idealizava um produto mais próximo de um roteador real do que de um simulador didático de rede.
-
-Essas divergências foram corrigidas neste documento para manter o PRD consistente com o código do repositório.
-
----
-
-## Observações finais
-
-Este documento representa o escopo funcional que o código atual realmente atende. A implementação é adequada para fins didáticos e acadêmicos, mas não deve ser tratada como uma simulação completa de rede com protocolos de produção.
-
-O projeto permanece valioso como estudo de grafos, filas de eventos, arquitetura orientada a objetos e algoritmos de roteamento em C++.
 
 ---
 
